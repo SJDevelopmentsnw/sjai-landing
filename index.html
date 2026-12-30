@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>SJAI Job Hub | Construction app for builders: site photos, plans and crew</title>
+<title>SJAI Job Hub | Construction job app for UK builders</title>
 <meta name="description" content="Construction app for UK builders and trades. Keep site photos, plans, drawings, your site diary, crew and customers together for every job. Android, iPhone and computer. Start free.">
 <link rel="canonical" href="https://sjai.uk/">
 <meta property="og:type" content="website">
@@ -97,10 +97,6 @@ footer p{margin:6px 0}
 .plan .price{margin:10px 0 8px;font-size:2.2rem}
 .plan p{color:var(--muted);margin:0}
 .plan .soon{display:inline-block;margin-top:10px;font-size:.8rem;font-weight:700;color:var(--accent);border:1px solid var(--accent);border-radius:999px;padding:2px 10px}
-.team-video{display:grid;gap:24px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));align-items:center}
-.team-video video{width:100%;max-width:360px;aspect-ratio:9/16;border-radius:18px;border:2px solid var(--accent);background:#000;justify-self:center}
-.team-video ul{color:var(--muted);padding-left:20px;margin:12px 0}
-.team-video li{margin:6px 0}
 .legal{font-size:.8rem;color:var(--muted)}
 .btn{display:inline-flex;align-items:center;justify-content:center}
 .btn.big{font-size:1.12rem;padding:16px 28px;min-height:56px;width:100%;max-width:360px}
@@ -110,7 +106,11 @@ footer p{margin:6px 0}
 .logo{display:inline-flex;align-items:center;gap:8px;white-space:nowrap}
 @media(max-width:600px){.get-alt>span{flex-basis:100%}}
 @media(max-width:400px){.logo{font-size:1rem}.nav .btn.small{padding:9px 12px}}
+.hero-shot img{height:auto}
 </style>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://sjai.uk/#org","name":"SJAI Job Hub","legalName":"SJ Developments North West Ltd","url":"https://sjai.uk/","logo":"https://sjai.uk/assets/app-icon-192.png","email":"support@sjai.uk"},{"@type":"SoftwareApplication","name":"SJAI Job Hub","url":"https://sjai.uk/","applicationCategory":"BusinessApplication","operatingSystem":"Android, iOS, Windows, macOS","description":"Construction job app for UK builders: site photos, plans, crew and customers kept together for every job.","image":"https://sjai.uk/assets/og-job-hub.png","publisher":{"@id":"https://sjai.uk/#org"},"offers":[{"@type":"Offer","name":"Free","price":"0","priceCurrency":"GBP"},{"@type":"Offer","name":"Pro, per month, excluding VAT","price":"29.00","priceCurrency":"GBP"}]}]}
+</script>
 </head>
 <body>
 <header><div class="wrap nav">
@@ -222,29 +222,9 @@ footer p{margin:6px 0}
     <div class="plan"><h3>Free</h3><div class="price">&pound;0</div><p>One active job and up to three workers.</p></div>
     <div class="plan pick"><h3>Pro</h3><div class="price">&pound;29<small> / month + VAT</small></div><p>Unlimited jobs, up to ten workers and the supervisor link. Or &pound;290 a year + VAT.</p></div>
     <div class="plan" id="founding"><h3>Founding Builder</h3><div class="price">&pound;15<small> / month + VAT</small></div><p>Pro for the first 15 building businesses, fixed while you stay subscribed. Start free, then enter code <strong>FOUNDING15</strong> on the Billing page.</p></div>
-    <div class="plan" id="team-plan"><h3>Team</h3><div class="price" style="font-size:1.6rem">Coming soon</div><p>Unlimited jobs, unlimited workers and the supervisor link, plus snagging and QA on drawings and site photos.</p><span class="soon">In final testing</span></div>
+    <div class="plan" id="team-plan"><h3>Team</h3><div class="price" style="font-size:1.6rem">Coming soon</div><p>Unlimited jobs, unlimited workers and the supervisor link.</p></div>
   </div>
   <div class="cta" style="margin-top:24px"><a class="btn" href="https://app.sjai.uk/signup">Start free</a><a class="btn ghost" href="#waitlist">Claim a Founding Builder place</a></div>
-</div></section>
-
-<section id="team"><div class="wrap">
-  <h2>Coming soon: the Team plan</h2>
-  <p class="sub">For builders running several sites and bigger crews. Snagging is in final testing and not live yet.</p>
-  <div class="team-video">
-    <video controls playsinline muted preload="none" poster="assets/team-promo-poster.webp" aria-label="Team plan demonstration video">
-      <source src="assets/team-promo.mp4" type="video/mp4">
-    </video>
-    <div>
-      <ul>
-        <li>Unlimited jobs and unlimited workers, each with their own link</li>
-        <li>A supervisor link across every job</li>
-        <li>Tap a drawing or a site photo to pin a snag, then describe and assign it</li>
-        <li>Track each snag from open to fixed to accepted, with before and after photos</li>
-        <li>A printable snag report you can save as a PDF</li>
-      </ul>
-      <p class="tip">The video is a demonstration using invented jobs, names and photos.</p>
-    </div>
-  </div>
 </div></section>
 
 <section id="built"><div class="wrap">
@@ -347,7 +327,7 @@ footer p{margin:6px 0}
 (function(){
   var u='https://app.sjai.uk/v/hit?s=sjai-home&e=';
   function hit(e){var url=u+e+'&r='+Date.now();
-    try{fetch(url,{mode:'no-cors',keepalive:true,credentials:'omit',referrerPolicy:'no-referrer'})}catch(x){try{new Image().src=url}catch(y){}}}
+    try{fetch(url,{mode:'no-cors',keepalive:true,credentials:'omit',referrerPolicy:'no-referrer'}).catch(function(){})}catch(x){try{new Image().src=url}catch(y){}}}
   hit('view');
   document.addEventListener('click',function(ev){
     var a=ev.target&&ev.target.closest?ev.target.closest('a'):null;if(!a)return;
